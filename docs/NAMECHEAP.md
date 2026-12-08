@@ -129,6 +129,10 @@ Nach Admin-Anmeldung einschließlich MFA: `/admin/kalender`. Dort stehen offene 
 
 Damit ein Referent selbst planen kann, muss sein Profil mit einem Konto verknüpft sein: **Referenten** → Profil bearbeiten → „Verknüpftes Konto“ wählen und speichern. Das Konto benötigt die Rolle `instructor` (oder höher) und findet den Kalender anschließend unter `/portal/kalender`. Ohne Verknüpfung zeigt das Admin-Formular „kein Konto verknüpft“ und der Referent erhält keinen Zugang. Ein Konto kann nur mit einem Profil verknüpft werden.
 
+### Benutzer und Einladungen
+
+Unter `/admin/benutzer` können Administratoren neue Referentenkonten einladen. Die eingeladene Person erhält einen 14 Tage gültigen Link, setzt selbst ihr Passwort und bestätigt damit ihre E-Mail-Adresse. Administratoren können dort keine Admin- oder Superadmin-Konten anlegen und keine Konten aktivieren/deaktivieren; diese Aktionen bleiben dem Superadministrator vorbehalten. Alle Adminrollen benötigen MFA.
+
 ### Cronjobs
 
 Den auf dem Server bestätigten absoluten PHP-Pfad `/usr/local/bin/php` verwenden. Nicht den unvollständig konfigurierten Alt-PHP-Pfad hart verdrahten.

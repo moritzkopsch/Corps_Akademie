@@ -1,0 +1,9 @@
+<nav class="editor-navigation" aria-label="Verwaltung">
+  <a href="/admin" {% if active=='uebersicht' %}aria-current="page"{% endif %}>Übersicht</a>
+  <a href="/admin/seminare" {% if active=='seminare' %}aria-current="page"{% endif %}>Seminare</a>
+  <a href="/admin/referenten" {% if active=='referenten' %}aria-current="page"{% endif %}>Referenten</a>
+  <a href="/admin/anfragen" {% if active=='anfragen' %}aria-current="page"{% endif %}>Anfragen</a>
+  <a href="/admin/newsletter" {% if active=='newsletter' %}aria-current="page"{% endif %}>Newsletter</a>
+  <a href="/admin/kalender" {% if active=='kalender' %}aria-current="page"{% endif %}>Kalender</a>
+  <a href="/admin/benutzer" {% if active=='benutzer' %}aria-current="page"{% endif %}>Benutzer</a>
+</nav>

@@ -204,9 +204,15 @@ final class Application
                 $permission = $path === '/admin' ? 'admin.access' : 'users.view';
                 if (!$this->c->accounts->can((int)$user['id'],$permission)) { return $this->error(403,'Kein Zugriff','Für diesen Bereich fehlt dir die Berechtigung.',$session); }
                 $manage = $this->c->accounts->can((int)$user['id'],'users.manage');
+                $canInvite = $this->c->accounts->can((int)$user['id'],'users.invite');
                 $notice = null; $error = null;
                 if ($post && $path === '/admin/benutzer') {
-                    if (!$manage) { return $this->error(403,'Kein Zugriff','Für diesen Bereich fehlt dir die Berechtigung.',$session); }
+                    $action=$this->input($request,'action');
+                    if ($action==='invite' && !$canInvite) { return $this->error(403,'Kein Zugriff','Für das Einladen fehlt die Berechtigung.',$session); }
+                    if ($action==='invite' && !$manage && $this->input($request,'role')!=='instructor') {
+                        return $this->error(403,'Kein Zugriff','Administratoren dürfen nur Referentenkonten einladen.',$session);
+                    }
+                    if ($action!=='invite' && !$manage) { return $this->error(403,'Kein Zugriff','Für diese Benutzerverwaltung fehlt die Berechtigung.',$session); }
                     try { $notice = $this->manageUser($request,(int)$user['id']); }
                     catch (\DomainException $exception) { $error = $exception->getMessage(); }
                 }
@@ -214,7 +220,8 @@ final class Application
                 $stats = $this->c->identity->statistics();
                 return $this->view('admin.twig',$session,[
                     'users'=>$users,'stats'=>$stats,'list_only'=>$path==='/admin/benutzer',
-                    'can_manage'=>$manage,'notice'=>$notice,'error'=>$error,'assignable_roles'=>self::ASSIGNABLE_ROLES,
+                    'can_manage'=>$manage,'can_invite'=>$canInvite,'notice'=>$notice,'error'=>$error,
+                    'assignable_roles'=>$manage?self::ASSIGNABLE_ROLES:['instructor'=>'Referent'],
                 ],$error===null?200:422);
             }
             if ($path === '/portal') {
