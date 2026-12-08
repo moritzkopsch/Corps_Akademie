@@ -1,7 +1,8 @@
 {% extends 'base.twig' %}
 {% block title %}Newsletter verwalten{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="/assets/editor.css"><script src="/assets/newsletter.js" defer></script>{% endblock %}
-{% block content %}<section class="page"><div class="page-heading"><div><p class="eyebrow dark">CORPSAKADEMIE · VERWALTUNG</p><h1>Newsletter für Ihr Corps.</h1><p>{{ active }} bestätigte Abonnenten. Versand ausschließlich nach ausdrücklicher Freigabe.</p></div><a href="/admin">Zur Verwaltung</a></div>
+{% block content %}<section class="page editor-page"><div class="page-heading"><div><p class="eyebrow dark">CORPSAKADEMIE · VERWALTUNG</p><h1>Newsletter für Ihr Corps.</h1><p>{{ active }} bestätigte Abonnenten. Versand ausschließlich nach ausdrücklicher Freigabe.</p></div><a href="/admin">Zur Verwaltung</a></div>
+{% include 'admin-navigation.twig' with {active: 'newsletter'} only %}
 {% if not mail_enabled %}<div class="card"><p>Der Mailversand wird noch eingerichtet. Entwürfe können vorbereitet werden; Versand ist gesperrt.</p></div>{% endif %}
 {% if error %}<p role="alert" class="form-error">{{ error }}</p>{% endif %}
 {% if editing %}

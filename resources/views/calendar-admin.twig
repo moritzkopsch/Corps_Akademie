@@ -3,7 +3,7 @@
 {% block extra_head %}<link rel="stylesheet" href="/assets/editor.css">{% endblock %}
 {% block content %}<section class="page editor-page">
 <div class="page-heading"><div><p class="eyebrow dark">CORPSAKADEMIE · VERWALTUNG</p><h1>Referentenkalender.</h1><p>Vorgeschlagene Termine prüfen, Verfügbarkeiten einsehen und bestätigte Termine eintragen.</p></div><a class="subtle-link" href="/">Öffentliche Website ↗</a></div>
-<nav class="editor-navigation" aria-label="Verwaltung"><a href="/admin">Übersicht</a><a href="/admin/seminare">Seminare</a><a href="/admin/referenten">Referenten</a><a href="/admin/anfragen">Anfragen</a><a href="/admin/newsletter">Newsletter</a><a href="/admin/kalender" aria-current="page">Kalender</a><a href="/admin/benutzer">Benutzer</a></nav>
+{% include 'admin-navigation.twig' with {active: 'kalender'} only %}
 {% if notice %}<div class="notice" role="status">{{ notice }}</div>{% endif %}
 {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
 <div class="card"><h2>Offene Terminvorschläge</h2><p>Referenten schlagen Termine vor. Verbindlich werden sie erst mit der Bestätigung.</p>
